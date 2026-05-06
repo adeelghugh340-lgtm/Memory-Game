@@ -1,28 +1,29 @@
 import React, { useState } from 'react'
-import Home from './Home';
+import Card from './Card'
 
 const Cards = () => {
-   const[items,setItems]=useState([
-        {id: 1, img:'/img/html.png',stat:""},
-          {id: 1, img:'/img/html.png',stat:""},
-            {id: 2, img:'/img/css.png',stat:""},
-            {id: 2, img:'/img/css.png',stat:""},
-            {id: 3, img:'/img/js.png',stat:""},
-            {id: 3, img:'/img/js.png',stat:""},
-            {id: 4, img:'/img/scss.png',stat:""},
-              {id: 4, img:'/img/scss.png',stat:""},
-                {id: 5, img:'/img/react.png',stat:""},
-                {id: 5, img:'/img/react.png',stat:""},
-                {id: 6, img:'/img/vue.png',stat:""},
-                {id: 6, img:'/img/vue.png',stat:""},
-                {id: 7, img:'/img/angular.png',stat:""},
-                {id: 7, img:'/img/angular.png',stat:""},
-                {id: 8, img:'/img/nodejs.png',stat:""},
-                 {id: 8, img:'/img/nodejs.png',stat:""},
+    const [items, setItems] = useState([
+        { id: 1, img: '/imges/html.png', stat: "" },
+        { id: 1, img: '/imges/html.png', stat: "" },
+        { id: 2, img: '/imges/css.png', stat: "" },
+        { id: 2, img: '/imges/css.png', stat: "" },
+        { id: 3, img: '/imges/js.png', stat: "" },
+        { id: 3, img: '/imges/js.png', stat: "" },
+        { id: 4, img: '/imges/scss.png', stat: "" },
+        { id: 4, img: '/imges/scss.png', stat: "" },
+        { id: 5, img: '/imges/react.png', stat: "" },
+        { id: 5, img: '/imges/react.png', stat: "" },
+        { id: 6, img: '/imges/vue.png', stat: "" },
+        { id: 6, img: '/imges/vue.png', stat: "" },
+        { id: 7, img: '/imges/angular.png', stat: "" },
+        { id: 7, img: '/imges/angular.png', stat: "" },
+        { id: 8, img: '/imges/nodejs.png', stat: "" },
+        { id: 8, img: '/imges/nodejs.png', stat: "" }
     ].sort(() => Math.random() - 0.5))
-    
-      const [prev, setPrev] = useState(-1)
-          function check(current){
+
+    const [prev, setPrev] = useState(-1)
+
+    function check(current){
         if(items[current].id == items[prev].id){
             items[current].stat = "correct"
             items[prev].stat = "correct"
@@ -50,14 +51,14 @@ const Cards = () => {
             check(id)
         }
     }
-
   return (
-    <div className='container'>
-     
-        { items.map((item, index) => {
-                <Home  key={index} item={item} id={index} handleClick={handleClick} />
-            })}
-           
+    <div className="container">
+    
+          { items.map((item, index) => (
+                <Card key={index} item={item} id={index} handleClick={handleClick} />
+            )) }
+        
+        
         </div>
   )
 }
